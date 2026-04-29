@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Timetable Suggestion App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"/>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .animate-blob {
+            animation: blob 7s infinite;
+        }
+
+        .animation-delay-2000 {
+            animation-delay: 2s;
+        }
+
+        .animation-delay-4000 {
+            animation-delay: 4s;
+        }
+
+        @keyframes blob {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            33% {
+                transform: translate(30px, -50px) scale(1.1);
+            }
+            66% {
+                transform: translate(-20px, 40px) scale(0.9);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200 font-sans">
+    <div class="relative min-h-screen overflow-hidden">
+        <div class="absolute inset-0 z-0 opacity-50 pointer-events-none">
+            <div class="absolute top-0 left-1/4 w-96 h-96 bg-purple-700 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+            <div class="absolute top-20 right-1/4 w-96 h-96 bg-blue-700 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+            <div class="absolute bottom-1/4 left-1/2 w-96 h-96 bg-indigo-700 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-4000"></div>
+        </div>
+
+        <header class="relative z-10 w-full p-4 md:p-8">
+            <div class="max-w-7xl mx-auto flex justify-between items-center">
+                <div class="text-2xl font-bold text-indigo-400 tracking-tight">Timetable App</div>
+                </div>
+        </header>
+
+        <main class="relative z-10 flex flex-col items-center justify-center pt-24 pb-16 px-4 text-center">
+            {% with messages = get_flashed_messages() %}
+              {% if messages %}
+                <div class="mb-8 w-full max-w-2xl mx-auto">
+                  {% for message in messages %}
+                    <div class="bg-red-900 border border-red-700 text-red-300 px-4 py-3 rounded mb-2 text-center">{{ message }}</div>
+                  {% endfor %}
+                </div>
+              {% endif %}
+            {% endwith %}
+
+            <div class="max-w-3xl mx-auto">
+                <p class="text-xs text-gray-400 uppercase tracking-widest mb-2">Announcing our new feature round. <a href="#features-section" class="text-indigo-400 font-semibold hover:underline">Read more &rarr;</a></p>
+                <h1 class="text-5xl md:text-7xl font-extrabold leading-tight text-white mb-6 drop-shadow-md">
+                    Organize your time efficiently
+                </h1>
+                <p class="text-lg md:text-xl text-gray-400 mb-10 max-w-2xl mx-auto">
+                    Create smart timetables that adapt to your schedule and maximize productivity. Plan, manage, and export your weekly schedule with ease and style.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4 mb-20">
+                    <a href="/signup" class="bg-indigo-600 text-white px-8 py-3 rounded-lg shadow-lg hover:bg-indigo-700 transition duration-300 text-base font-semibold">Get Started</a>
+                    <a href="/login" class="text-indigo-400 px-8 py-3 rounded-lg hover:bg-gray-800 transition duration-300 text-base font-semibold">Sign In &rarr;</a>
+                </div>
+            </div>
+
+            <hr class="w-full max-w-5xl my-12 border-t-2 border-gray-700">
+
+            <div id="features-section" class="grid grid-cols-1 md:grid-cols-3 gap-8 w-full max-w-5xl mt-12">
+                <div class="bg-gray-800/70 backdrop-blur-lg rounded-xl shadow-md p-6 text-center border border-gray-700 transition-transform duration-300 hover:scale-105 hover:shadow-xl">
+                    <div class="bg-indigo-700 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <i class="fa-solid fa-clock text-indigo-400 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-2">Smart Scheduling</h3>
+                    <p class="text-gray-400">
+                        Automatically generate optimal timetables based on your course subjects, professor availability, and personal preferences. The app intelligently avoids class conflicts and suggests the most efficient schedule, saving you time and effort.
+                    </p>
+                </div>
+
+                <div class="bg-gray-800/70 backdrop-blur-lg rounded-xl shadow-md p-6 text-center border border-gray-700 transition-transform duration-300 hover:scale-105 hover:shadow-xl">
+                    <div class="bg-green-700 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <i class="fa-solid fa-list-check text-green-400 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-2">Easy Management</h3>
+                    <p class="text-gray-400">
+                        Create, edit, and manage multiple timetables with an intuitive drag-and-drop interface. You can customize colors, add notes to specific classes, and view your schedule in daily, weekly, or monthly formats for a clear overview of your commitments.
+                    </p>
+                </div>
+
+                <div class="bg-gray-800/70 backdrop-blur-lg rounded-xl shadow-md p-6 text-center border border-gray-700 transition-transform duration-300 hover:scale-105 hover:shadow-xl">
+                    <div class="bg-purple-700 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <i class="fa-solid fa-share-nodes text-purple-400 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-2">Export & Share</h3>
+                    <p class="text-gray-400">
+                        Easily download your timetables as high-quality PNG or PDF images. You can also share your schedule with friends or classmates via a shareable link, making group planning simple and efficient.
+                    </p>
+                </div>
+
+                <div class="bg-gray-800/70 backdrop-blur-lg rounded-xl shadow-md p-6 text-center border border-gray-700 transition-transform duration-300 hover:scale-105 hover:shadow-xl">
+                    <div class="bg-yellow-700 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <i class="fa-solid fa-bolt text-yellow-400 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-2">Real-time Updates</h3>
+                    <p class="text-gray-400">
+                        Receive instant notifications for any changes to your schedule, such as class cancellations or room changes. The app keeps you updated so you're always on top of your schedule without manual checks.
+                    </p>
+                </div>
+
+                <div class="bg-gray-800/70 backdrop-blur-lg rounded-xl shadow-md p-6 text-center border border-gray-700 transition-transform duration-300 hover:scale-105 hover:shadow-xl">
+                    <div class="bg-blue-700 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <i class="fa-solid fa-sync text-blue-400 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-2">Multi-platform Sync</h3>
+                    <p class="text-gray-400">
+                        Access your timetables from anywhere. Our app syncs seamlessly across all your devices, including your phone, tablet, and desktop, ensuring your schedule is always available and up-to-date.
+                    </p>
+                </div>
+
+                <div class="bg-gray-800/70 backdrop-blur-lg rounded-xl shadow-md p-6 text-center border border-gray-700 transition-transform duration-300 hover:scale-105 hover:shadow-xl">
+                    <div class="bg-pink-700 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <i class="fa-solid fa-paintbrush text-pink-400 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-2">Customization</h3>
+                    <p class="text-gray-400">
+                        Personalize your timetable's appearance with various themes and color schemes. You can also set custom event icons and reminders to make your schedule truly your own.
+                    </p>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
